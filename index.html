@@ -158,42 +158,42 @@ nav .menu .btn{margin-top:8px}}
 <!-- technology sections -->
 <style>
 .tech{padding:clamp(64px,10vh,110px) 0;border-top:1px solid var(--line)}
-.tech .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.5vw,72px);align-items:center}
-.tech.flip .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.tech .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.tech.flip .wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .tech.flip .stage{order:2}
-.tech .stage{aspect-ratio:4/3}
-.tech h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
-.tech .lead{color:#d3ccc0;margin:0 0 20px}
-.opts{display:grid;border-bottom:1px solid var(--line)}
-.opt{all:unset;cursor:pointer;display:block;padding:13px 0 13px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;line-height:1.5;position:relative;transition:color .3s}
-.opt b{color:var(--ink);font-weight:500;transition:color .3s}
-.opt::before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:#5f5a51;transition:background .4s,box-shadow .4s}
-.opt:hover{color:#cfc8bc}
-.opt.on{color:var(--ink)}
-.opt.on b{color:var(--acc)}
-.opt.on::before{background:var(--acc);box-shadow:0 0 10px var(--acc)}
-.opt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tech .stage{aspect-ratio:auto;background:none;overflow:visible;border-radius:0}
+.tech .frame{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:8px;background:#000}
+.tech .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
+.tech .frame img.on{opacity:1}
+.tech .cap{position:absolute;z-index:2;right:16px;top:16px;max-width:min(340px,calc(100% - 32px));background:rgba(18,17,15,.58);backdrop-filter:blur(10px);border-radius:14px;padding:14px 18px;text-align:right}
+.tech .cap .big{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,4.4vw,60px);line-height:.82;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;margin:-2px 0 10px}
+.tech .cap .t{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;line-height:1.1;margin-bottom:6px}
+.tech .cap p{margin:0;font-size:14px;color:#f1ebe0;transition:opacity .4s}
+.tech .keys{left:16px;bottom:16px}
+.tech h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:16px}
+.tech .lead{color:#d3ccc0;margin:0}
 @media(max-width:900px){.tech .wrap,.tech.flip .wrap{grid-template-columns:1fr}.tech.flip .stage{order:0}}
+@media(max-width:640px){.tech .cap{position:static;max-width:none;text-align:left;margin-top:10px;background:var(--bg2)}.tech .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;left:8px;right:8px;bottom:8px;max-width:none}.tech .keys button{flex:none;padding:0 10px;font-size:13px}}
 </style>
 <section class="tech" id="light"><div class="wrap">
-<div class="stage"><img class="on" src="liv-night.webp" alt="Гостиная ночью, подсветка ступеней на 20%" loading="lazy"><img src="hero.webp" alt="Дом в сумерках, свет участка включился сам" loading="lazy"><img src="pf-switch.webp" alt="Выключатель на фактурной стене, реальный объект" loading="lazy"></div>
-<div><div class="kick">Освещение</div><h2>Свет, который знает время суток</h2><p class="lead">Освещение дома и участка собирается в одну систему: яркость, цвет и температура свечения настраиваются под отдых, работу или гостей.</p><div class="opts"><button class="opt on" data-chip=""><b>Ночью — 20%.</b> Свет в коридорах и на лестнице днём включается на 100%, а ночью мягко, на 20%.</button><button class="opt" data-chip=""><b>Участок — сам.</b> Сумеречный датчик включает свет с наступлением темноты и гасит на рассвете.</button><button class="opt" data-chip=""><b>Выключатели меняются программно.</b> Назначение клавиши можно поменять без ремонта, уже живя в доме.</button></div></div>
+<div class="stage" data-auto="6000"><div class="frame"><img class="on" src="liv-night.webp" alt="Гостиная ночью, подсветка ступеней на 20%" loading="lazy"><img src="hero.webp" alt="Дом в сумерках, свет участка включился сам" loading="lazy"><img src="pf-switch.webp" alt="Выключатель на фактурной стене, реальный объект" loading="lazy"><div class="keys"><button class="on" data-t="Ночью — 20%" data-d="Свет в коридорах и на лестнице днём включается на 100%, а ночью мягко, на 20%." data-big=""><i></i>Ночь · 20%</button><button data-t="Участок — сам" data-d="Сумеречный датчик включает свет с наступлением темноты и гасит на рассвете." data-big=""><i></i>Участок</button><button data-t="Выключатели меняются программно" data-d="Назначение клавиши можно поменять без ремонта, уже живя в доме." data-big=""><i></i>Выключатели</button></div><div class="prog"></div></div><div class="cap"><div class="big" hidden></div><b class="t">Ночью — 20%</b><p>Свет в коридорах и на лестнице днём включается на 100%, а ночью мягко, на 20%.</p></div></div>
+<div><div class="kick">Освещение</div><h2>Свет, который знает время суток</h2><p class="lead">Освещение дома и участка собирается в одну систему: яркость, цвет и температура свечения настраиваются под отдых, работу или гостей.</p></div>
 </div></section>
 <section class="tech flip" id="climate"><div class="wrap">
-<div class="stage"><img class="on" src="liv-day.webp" alt="Гостиная днём" loading="lazy"><img src="liv-night.webp" alt="Гостиная ночью в экономичном режиме" loading="lazy"><img src="hero.webp" alt="Дом прогрет к приезду хозяев" loading="lazy"><img src="pf-panel.webp" alt="Панель управления на реальном объекте" loading="lazy"><div class="chip" style="right:16px;top:16px"><b>22,5°</b><span>Гостиная · комфорт</span></div></div>
-<div><div class="kick">Климат</div><h2>Две кнопки, как в машине: плюс и минус</h2><p class="lead">Отопление, тёплые полы, кондиционеры, вентиляция и увлажнение работают как один комплекс.</p><div class="opts"><button class="opt on" data-chip="22,5°|Гостиная · комфорт"><b>Комфорт в каждой комнате.</b> Вы задаёте температуру, система сама решает, как её достичь.</button><button class="opt" data-chip="18,0°|Гостиная · эконом"><b>Экономия без усилий.</b> Ночью и когда никого нет дома температура снижается по расписанию и датчикам присутствия.</button><button class="opt" data-chip="22,5°|Дом прогрет к приезду"><b>Перед приездом.</b> Из машины или аэропорта переводите дом в комфортный режим со смартфона.</button><button class="opt" data-chip=""><b>Без лишних пультов.</b> Одни панели в едином дизайне вместо десятка разных термостатов.</button></div></div>
+<div class="stage" data-auto="6000"><div class="frame"><img class="on" src="liv-day.webp" alt="Гостиная днём" loading="lazy"><img src="liv-night.webp" alt="Гостиная ночью в экономичном режиме" loading="lazy"><img src="hero.webp" alt="Дом прогрет к приезду хозяев" loading="lazy"><img src="pf-panel.webp" alt="Панель управления на реальном объекте" loading="lazy"><div class="keys"><button class="on" data-t="Комфорт в каждой комнате" data-d="Вы задаёте температуру, система сама решает, как её достичь." data-big="22,5°"><i></i>Комфорт</button><button data-t="Экономия без усилий" data-d="Ночью и когда никого нет дома температура снижается по расписанию и датчикам присутствия." data-big="18,0°"><i></i>Эконом</button><button data-t="Дом прогрет к приезду" data-d="Из машины или аэропорта переводите дом в комфортный режим со смартфона." data-big="22,5°"><i></i>Перед приездом</button><button data-t="Без лишних пультов" data-d="Одни панели в едином дизайне вместо десятка разных термостатов." data-big=""><i></i>Панели</button></div><div class="prog"></div></div><div class="cap"><div class="big">22,5°</div><b class="t">Комфорт в каждой комнате</b><p>Вы задаёте температуру, система сама решает, как её достичь.</p></div></div>
+<div><div class="kick">Климат</div><h2>Две кнопки, как в машине: плюс и минус</h2><p class="lead">Отопление, тёплые полы, кондиционеры, вентиляция и увлажнение работают как один комплекс.</p></div>
 </div></section>
 <section class="tech" id="shades"><div class="wrap">
-<div class="stage"><img class="on" src="bed-open.webp" alt="Спальня утром, шторы открылись" loading="lazy"><img src="night.webp" alt="Дом ночью, шторы и ставни закрыты" loading="lazy"><img src="pf-terrace.webp" alt="Терраса с маркизой, реальный объект" loading="lazy"><img src="gate.webp" alt="Въезд: открываются ворота и гараж" loading="lazy"></div>
-<div><div class="kick">Шторы, маркизы, ставни, ворота</div><h2>Просыпаться с солнцем, а не с будильником</h2><p class="lead">Все электроприводы — от тяжёлых штор на панорамных окнах до гаражных ворот — в одной системе.</p><div class="opts"><button class="opt on" data-chip=""><b>Утром шторы открываются сами,</b> вместо будильника. Ночью закрыты.</button><button class="opt" data-chip=""><b>Ставни одной кнопкой</b> или по событию: например, когда дом ставят на охрану.</button><button class="opt" data-chip=""><b>Маркизы берегут себя.</b> При сильном ветре сворачиваются по сигналу датчика.</button><button class="opt" data-chip=""><b>Ворота и гараж</b> — с пульта, выключателя на стене или из приложения.</button></div></div>
+<div class="stage" data-auto="6000"><div class="frame"><img class="on" src="bed-open.webp" alt="Спальня утром, шторы открылись" loading="lazy"><img src="night.webp" alt="Дом ночью, шторы и ставни закрыты" loading="lazy"><img src="pf-terrace.webp" alt="Терраса с маркизой, реальный объект" loading="lazy"><img src="gate.webp" alt="Въезд: открываются ворота и гараж" loading="lazy"><div class="keys"><button class="on" data-t="Шторы открываются сами" data-d="Утром в спальне вместо будильника, ночью закрыты." data-big=""><i></i>Утро</button><button data-t="Ставни одной кнопкой" data-d="Или по событию: например, когда дом ставят на охрану." data-big=""><i></i>Ставни</button><button data-t="Маркизы берегут себя" data-d="При сильном ветре сворачиваются по сигналу датчика." data-big=""><i></i>Маркизы</button><button data-t="Ворота и гараж" data-d="С пульта, выключателя на стене или из приложения." data-big=""><i></i>Ворота</button></div><div class="prog"></div></div><div class="cap"><div class="big" hidden></div><b class="t">Шторы открываются сами</b><p>Утром в спальне вместо будильника, ночью закрыты.</p></div></div>
+<div><div class="kick">Шторы, маркизы, ставни, ворота</div><h2>Просыпаться с солнцем, а не с будильником</h2><p class="lead">Все электроприводы — от тяжёлых штор на панорамных окнах до гаражных ворот — в одной системе.</p></div>
 </div></section>
 <section class="tech flip" id="scenes"><div class="wrap">
-<div class="stage"><img class="on" src="liv-eve.webp" alt="Гостиная, сценарий «Вечер»" loading="lazy"><img src="liv-cinema.webp" alt="Гостиная, сценарий «Кино»: экран напротив дивана" loading="lazy"><img src="liv-night.webp" alt="Гостиная, сценарий «Сон»" loading="lazy"><img src="liv-day.webp" alt="Гостиная днём" loading="lazy"></div>
-<div><div class="kick">Сценарии</div><h2>Много действий — одна клавиша</h2><p class="lead">Сценарий запускается клавишей на стене, в приложении, на сенсорной панели — или сам, по расписанию и датчикам.</p><div class="opts"><button class="opt on" data-chip=""><b>«Вечер».</b> Яркий свет гаснет, бра на 30%, подсветка интерьера, шторы закрываются, включается телевизор.</button><button class="opt" data-chip=""><b>«Кино».</b> Свет выключается, опускается экран, запускаются проектор и звук, усиливается приток свежего воздуха.</button><button class="opt" data-chip=""><b>«Сон».</b> Одна кнопка у кровати: свет по всему дому погашен, ставни закрыты, температура снижена.</button><button class="opt" data-chip=""><b>Дом развивается с вами.</b> Новые сценарии добавляются в любой момент.</button></div></div>
+<div class="stage" data-auto="6000"><div class="frame"><img class="on" src="liv-eve.webp" alt="Гостиная, сценарий «Вечер»" loading="lazy"><img src="liv-cinema.webp" alt="Гостиная, сценарий «Кино»: экран напротив дивана" loading="lazy"><img src="liv-night.webp" alt="Гостиная, сценарий «Сон»" loading="lazy"><img src="liv-day.webp" alt="Гостиная днём" loading="lazy"><div class="keys"><button class="on" data-t="«Вечер»" data-d="Яркий свет гаснет, бра на 30%, подсветка интерьера, шторы закрываются, включается телевизор." data-big=""><i></i>Вечер</button><button data-t="«Кино»" data-d="Свет выключается, опускается экран, запускаются проектор и звук, усиливается приток свежего воздуха." data-big=""><i></i>Кино</button><button data-t="«Сон»" data-d="Одна кнопка у кровати: свет по всему дому погашен, ставни закрыты, температура снижена." data-big=""><i></i>Сон</button><button data-t="«День»" data-d="Шторы открыты, свет выключен, в комнатах держится заданная температура." data-big=""><i></i>День</button></div><div class="prog"></div></div><div class="cap"><div class="big" hidden></div><b class="t">«Вечер»</b><p>Яркий свет гаснет, бра на 30%, подсветка интерьера, шторы закрываются, включается телевизор.</p></div></div>
+<div><div class="kick">Сценарии</div><h2>Много действий — одна клавиша</h2><p class="lead">Сценарий запускается клавишей на стене, в приложении, на сенсорной панели — или сам, по расписанию и датчикам. Новые сценарии добавляются в любой момент.</p></div>
 </div></section>
 <section class="tech" id="security"><div class="wrap">
-<div class="stage"><img class="on" src="night.webp" alt="Дом под охраной ночью" loading="lazy"><img src="hero.webp" alt="Дом снят с охраны, включились дорожки" loading="lazy"><img src="alarm.webp" alt="Тревога: весь свет в доме включён" loading="lazy"><img src="leak.webp" alt="Датчик протечки в техническом помещении" loading="lazy"></div>
-<div><div class="kick">Безопасность</div><h2>Охрана, которая управляет домом</h2><p class="lead">Мы не вмешиваемся в работу систем безопасности — так они надёжнее. Но умный дом получает от них события и действует по ним.</p><div class="opts"><button class="opt on" data-chip=""><b>Поставили на охрану</b> — свет гаснет, ставни закрываются, климат уходит в экономичный режим.</button><button class="opt" data-chip=""><b>Сняли с охраны</b> — сами включаются дорожки участка, гараж и прихожая.</button><button class="opt" data-chip=""><b>Тревога</b> — весь свет в доме на полную яркость, сообщение на телефон.</button><button class="opt" data-chip=""><b>Протечка, пожар, газ</b> — уведомление в приложении.</button></div></div>
+<div class="stage" data-auto="6000"><div class="frame"><img class="on" src="night.webp" alt="Дом под охраной ночью" loading="lazy"><img src="hero.webp" alt="Дом снят с охраны, включились дорожки" loading="lazy"><img src="alarm.webp" alt="Тревога: весь свет в доме включён" loading="lazy"><img src="leak.webp" alt="Датчик протечки в техническом помещении" loading="lazy"><div class="keys"><button class="on" data-t="Дом поставлен на охрану" data-d="Свет гаснет, ставни закрываются, климат уходит в экономичный режим." data-big=""><i></i>На охране</button><button data-t="Дом снят с охраны" data-d="Сами включаются дорожки участка, гараж и прихожая." data-big=""><i></i>Снят с охраны</button><button data-t="Тревога" data-d="Весь свет в доме на полную яркость, сообщение на телефон." data-big=""><i></i>Тревога</button><button data-t="Протечка, пожар, газ" data-d="Уведомление в приложении сразу, где бы вы ни были." data-big=""><i></i>Протечка</button></div><div class="prog"></div></div><div class="cap"><div class="big" hidden></div><b class="t">Дом поставлен на охрану</b><p>Свет гаснет, ставни закрываются, климат уходит в экономичный режим.</p></div></div>
+<div><div class="kick">Безопасность</div><h2>Охрана, которая управляет домом</h2><p class="lead">Мы не вмешиваемся в работу систем безопасности — так они надёжнее. Но умный дом получает от них события и действует по ним.</p></div>
 </div></section>
 <style>
 .ctl{padding:clamp(70px,11vh,120px) 0;background:var(--bg2)}
@@ -215,8 +215,8 @@ nav .menu .btn{margin-top:8px}}
 </div></section>
 
 <section class="tech flip" id="media"><div class="wrap">
-<div class="stage"><img class="on" src="cinema.webp" alt="Домашний кинотеатр" loading="lazy"><img src="stereo.webp" alt="Комната для прослушивания музыки" loading="lazy"><img src="multiroom.webp" alt="Кухня-столовая со встроенными динамиками" loading="lazy"></div>
-<div><div class="kick">Кино и музыка</div><h2>Звук в каждой комнате, кинотеатр под ключ</h2><p class="lead">Подбираем, монтируем и настраиваем оборудование, а управление встраиваем в общую систему и сценарии.</p><div class="opts"><button class="opt on" data-chip=""><b>Домашний кинотеатр</b> с акустической подготовкой помещения, подбором и настройкой оборудования.</button><button class="opt" data-chip=""><b>Стереосистема</b> для серьёзного прослушивания музыки.</button><button class="opt" data-chip=""><b>Мультирум:</b> музыка в нескольких комнатах, незаметные динамики в потолке, управление из одного приложения.</button></div></div>
+<div class="stage" data-auto="6000"><div class="frame"><img class="on" src="cinema.webp" alt="Домашний кинотеатр" loading="lazy"><img src="stereo.webp" alt="Комната для прослушивания музыки" loading="lazy"><img src="multiroom.webp" alt="Кухня-столовая со встроенными динамиками" loading="lazy"><div class="keys"><button class="on" data-t="Домашний кинотеатр" data-d="С акустической подготовкой помещения, подбором и настройкой оборудования." data-big=""><i></i>Кинотеатр</button><button data-t="Стереосистема" data-d="Для серьёзного прослушивания музыки." data-big=""><i></i>Стерео</button><button data-t="Мультирум" data-d="Музыка в нескольких комнатах, незаметные динамики в потолке, управление из одного приложения." data-big=""><i></i>Мультирум</button></div><div class="prog"></div></div><div class="cap"><div class="big" hidden></div><b class="t">Домашний кинотеатр</b><p>С акустической подготовкой помещения, подбором и настройкой оборудования.</p></div></div>
+<div><div class="kick">Кино и музыка</div><h2>Звук в каждой комнате, кинотеатр под ключ</h2><p class="lead">Подбираем, монтируем и настраиваем оборудование, а управление встраиваем в общую систему и сценарии.</p></div>
 </div></section>
 
 
@@ -402,22 +402,23 @@ $('cards').innerHTML=cards.map(c=>`<a class="card" href="${c[3]}"><svg viewBox="
 
 // stages
 document.querySelectorAll('.stage').forEach(st=>{
- const imgs=[...st.querySelectorAll(':scope>img')];
- const sec=st.closest('section');
- const opts=[...sec.querySelectorAll('.opt')],keys=[...st.querySelectorAll('.keys button')],ctrl=opts.length?opts:keys;
- if(ctrl.length<2)return;
- const chip=st.querySelector('.chip'),cap=st.querySelector('.cap'),prog=st.querySelector('.prog');
- const times=st.dataset.times?st.dataset.times.split('|'):null,lines=cap?cap.querySelector('p').dataset.lines.split('|'):null;
+ const imgs=[...st.querySelectorAll('img')],keys=[...st.querySelectorAll('.keys button')];
+ if(keys.length<2)return;
+ const cap=st.querySelector('.cap'),prog=st.querySelector('.prog');
+ const times=st.dataset.times?st.dataset.times.split('|'):null,lines=cap&&cap.querySelector('p').dataset.lines?cap.querySelector('p').dataset.lines.split('|'):null;
  let cur=0;
- const set=i=>{cur=i;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));ctrl.forEach((k,j)=>k.classList.toggle('on',j===i));
-  if(chip){const c=ctrl[i].dataset.chip;chip.style.opacity=c?1:0;if(c){const[a,b]=c.split('|');chip.querySelector('b').textContent=a;chip.querySelector('span').textContent=b}}
-  if(cap){cap.querySelector('.clock').textContent=times[i];const p=cap.querySelector('p');p.style.opacity=0;setTimeout(()=>{p.textContent=lines[i];p.style.opacity=1},250)}};
+ const set=i=>{cur=i;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));keys.forEach((k,j)=>k.classList.toggle('on',j===i));
+  if(!cap)return;const p=cap.querySelector('p'),k=keys[i];p.style.opacity=0;
+  setTimeout(()=>{
+   if(times){cap.querySelector('.clock').textContent=times[i];p.textContent=lines[i]}
+   else{cap.querySelector('.t').textContent=k.dataset.t;p.textContent=k.dataset.d;const bg=cap.querySelector('.big');bg.hidden=!k.dataset.big;bg.textContent=k.dataset.big}
+   p.style.opacity=1},220)};
  const ms=+st.dataset.auto;
  let t0=performance.now(),raf=null,visible=false;
- const loop=now=>{const f=(now-t0)/ms;if(f>=1){t0=now;set((cur+1)%imgs.length)}if(prog)prog.style.width=Math.min((now-t0)/ms,1)*100+'%';raf=requestAnimationFrame(loop)};
+ const loop=now=>{if(now-t0>=ms){t0=now;set((cur+1)%imgs.length)}if(prog)prog.style.width=Math.min((now-t0)/ms,1)*100+'%';raf=requestAnimationFrame(loop)};
  const start=()=>{if(raf||!ms||document.hidden||!visible)return;t0=performance.now();raf=requestAnimationFrame(loop)};
  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=null}};
- ctrl.forEach((k,j)=>k.addEventListener('click',()=>{set(j);t0=performance.now()}));
+ keys.forEach((k,j)=>k.addEventListener('click',()=>{set(j);t0=performance.now()}));
  if(ms&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;visible?start():stop()}),{threshold:.25}).observe(st);
   document.addEventListener('visibilitychange',()=>{stop();start()});
